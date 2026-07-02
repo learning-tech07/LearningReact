@@ -90,34 +90,51 @@
 
 // export default App
 
-import React, { useState } from 'react'
+import React, { useState } from "react";
 
-const App = () => {
-  const [isSubscribed , setIsSubscribed] = useState(false);
-  function toggle(){
-    setIsSubscribed(!isSubscribed);
+function App() {
+  const [tasks, setTasks] = useState([
+    { id: 1, task: "Learn React", completed: false },
+    { id: 2, task: "Build a Homepage", completed: false },
+    { id: 3, task: "Toggle Theme", completed: false },
+    { id: 4, task: "Subscribe Button", completed: false },
+  ]);
+
+  function checkTask(id) {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id
+          ? { ...task, completed: !task.completed }
+          : task
+      )
+    );
   }
 
   return (
-    <div style={{
-      display:'flex',
-        alignItems:'center',
-        justifyContent:'center',
-        height:'100vh'
-    }}>
-      <button onClick={toggle} style={{
-        padding:"10px 20px",
-        backgroundColor:isSubscribed?'grey':'red',
-        color:"white",
-        borderRadius:"5px",
-        textAlign:'center',
-        
-      }}>
-        {isSubscribed?<h1>Subscribed</h1>:<h1>Subscribe</h1>}
-      </button>
-    </div>
-  )
+    <div>
+      <h1>Checklist</h1>
 
+      {tasks.map((task) => (
+        <div key={task.id}>
+          <input
+            type="checkbox"
+            checked={task.completed}
+            onChange={() => checkTask(task.id)}
+          />
+
+          <span
+            style={{
+              textDecoration: task.completed
+                ? "line-through"
+                : "none",
+            }}
+          >
+            {task.task}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
 }
 
-export default App
+export default App;
