@@ -2,7 +2,7 @@
 
 // import React, { useState } from 'react'
 
-import { useState } from "react";
+//import { useState } from "react";
 
 // const App = () => {
 //   const [isDarkMode , setIsDarkmode] = useState(false);
@@ -77,71 +77,42 @@ import { useState } from "react";
 
 // export default App;
 
+import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
+import Navbar from "./Components/navbar";
+import Home from "./pages/home";
+import About from "./pages/about";
+import Contact from "./pages/contact";
+
 function App() {
-  const [isDark , setIsDark] = useState(false);
-  function setTheme(){
+  const [isDark, setIsDark] = useState(false);
+
+  function toggleTheme() {
     setIsDark(!isDark);
   }
+
   return (
-    <>
-    <div style={{display:'flex',flexDirection:"column",height:'100vh'}}>
-      <nav
-        style={{
-          display:'flex',
-          backgroundColor: "#4F46E5",
-          color: "white",
-          padding: "15px",
-          textAlign: "center",
-          fontSize: "24px",
-          fontWeight: "bold",
-          borderRadius: "8px",
-          margin: "10px",
-          
-          justifyContent:"space-between",
-          gap:"50px",
-          textAlign:"center"
-        }}
-      >
-        My Website
-        <button onClick={setTheme} style={{
-          
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        minHeight: "100vh",
+        backgroundColor: isDark ? "#000" : "#fff",
+        color: isDark ? "#fff" : "#000",
+      }}
+    >
+      <Navbar
+        isDark={isDark}
+        toggleTheme={toggleTheme}
+      />
 
-        }}>
-          {isDark?'Light Theme':'Dark Theme'}
-        </button>
-      </nav>
-
-      <div
-        style={{
-          flex:'1',
-          border:isDark? "2px solid #ddd":"2px solid #aa9f9f",
-          borderRadius: "10px",
-          padding: "30px",
-          margin: "10px",
-          textAlign: "center",
-          backgroundColor: isDark?"black": "#F8FAFC",
-          color:isDark? "#fff":"#000000"
-        }}
-      >
-        <h1>Welcome to Homepage</h1>
-
-        <p>Click the button below to continue.</p>
-
-        <button
-          onClick={() => alert("Welcome Anamika!")}
-          style={{
-            backgroundColor: "#4F46E5",
-            borderRadius:"5px",
-            color: "white",
-            border: "none",
-            padding: "10px 20px",
-            fontSize: "16px",
-            borderRadius: "6px",
-            cursor: "pointer",
-          }}
-        >
-          Click Here
-        </button>
+      <div style={{ flex: 1 }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
       </div>
 
       <footer
@@ -151,13 +122,12 @@ function App() {
           textAlign: "center",
           padding: "12px",
           margin: "10px",
-          borderRadius: "8px"
+          borderRadius: "8px",
         }}
       >
         © 2026 My Website
       </footer>
-     </div> 
-    </>
+    </div>
   );
 }
 
