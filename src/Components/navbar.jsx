@@ -36,6 +36,13 @@ function Navbar({ isDark, toggleTheme }) {
         >
           Contact
         </Link>
+        <Link
+          to="/dashboard"
+          style={{ color: "white", textDecoration: "none" }}
+        >
+          dashboard
+        </Link>
+        
       </div>
 
       <button

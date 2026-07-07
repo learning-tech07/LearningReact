@@ -77,6 +77,65 @@
 
 // export default App;
 
+// import { useState } from "react";
+// import { Routes, Route } from "react-router-dom";
+
+// import Navbar from "./Components/navbar";
+// import Home from "./pages/home";
+// import About from "./pages/about";
+// import Contact from "./pages/contact";
+
+
+// function App() {
+//   const [isDark, setIsDark] = useState(false);
+
+//   function toggleTheme() {
+//     setIsDark(!isDark);
+//   }
+
+//   return (
+//     <div
+//       style={{
+//         display: "flex",
+//         flexDirection: "column",
+//         minHeight: "100vh",
+//         backgroundColor: isDark ? "#000" : "#fff",
+//         color: isDark ? "#fff" : "#000",
+//       }}
+//     >
+//       <Navbar
+//         isDark={isDark}
+//         toggleTheme={toggleTheme}
+//       />
+
+//       <div style={{ flex: 1 }}>
+//         <Routes>
+//           <Route path="/" element={<Home />} />
+//           <Route path="/about" element={<About />} />
+//           <Route path="/contact" element={<Contact />} />
+          
+
+//         </Routes>
+//       </div>
+
+//       <footer
+//         style={{
+//           backgroundColor: "#333",
+//           color: "white",
+//           textAlign: "center",
+//           padding: "12px",
+//           margin: "10px",
+//           borderRadius: "8px",
+//         }}
+//       >
+//         © 2026 My Website
+//       </footer>
+//     </div>
+//   );
+// }
+
+// export default App;
+
 import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -84,6 +143,8 @@ import Navbar from "./Components/navbar";
 import Home from "./pages/home";
 import About from "./pages/about";
 import Contact from "./pages/contact";
+import Dashboard from "./Components/dashboard";
+import VideoPlayer from "./Components/videoPlayer";
 
 function App() {
   const [isDark, setIsDark] = useState(false);
@@ -112,6 +173,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/video/:videoId" element={<VideoPlayer />} />
         </Routes>
       </div>
 
