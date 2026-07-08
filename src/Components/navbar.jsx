@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import React, { useContext } from "react";
+import { UserContext } from "../Context/UserContext";
 
-function Navbar({ isDark, toggleTheme }) {
+function Navbar() {
+  const { user, toggleTheme } = useContext(UserContext);
   return (
     <nav
       style={{
@@ -54,7 +57,7 @@ function Navbar({ isDark, toggleTheme }) {
           cursor: "pointer",
         }}
       >
-        {isDark ? "Light Theme" : "Dark Theme"}
+        {user.darkTheme ? "Light Theme" : "Dark Theme"}
       </button>
     </nav>
   );

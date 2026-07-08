@@ -1,22 +1,26 @@
+import React, { useContext } from "react";
+import { UserContext } from "../Context/UserContext";
+
 function Home() {
+  const { user, toggleTheme } = useContext(UserContext);
+
   return (
-    <div style={{ textAlign: "center", padding: "30px" }}>
-      <h1>Welcome to Homepage</h1>
+    <div
+      style={{
+        textAlign: "center",
+        padding: "30px",
+        backgroundColor: user.darkTheme ? "#222" : "#fff",
+        color: user.darkTheme ? "#fff" : "#000",
+        minHeight: "100vh",
+      }}
+    >
+      <h1>Welcome {user.name}</h1>
 
-      <p>Click the button below to continue.</p>
+      <p>Pro Member: {user.isProMember ? " Yes" : " No"}</p>
 
-      <button
-        onClick={() => alert("Welcome Anamika!")}
-        style={{
-          backgroundColor: "#4F46E5",
-          color: "white",
-          border: "none",
-          padding: "10px 20px",
-          borderRadius: "6px",
-        }}
-      >
-        Click Here
-      </button>
+      <p>Theme: {user.darkTheme ? " Dark" : " Light"}</p>
+
+      
     </div>
   );
 }
